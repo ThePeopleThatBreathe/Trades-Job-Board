@@ -51,11 +51,21 @@ header img {
   align-items: center;
 }
 
+.dt-layout-start:first-child {
+  margin-right: 1rem !important;
+} 
+
 #trade-options {
   padding: 5px;
   outline: thin solid;
   border: none;
   border-radius: 5px;
+  align-self: stretch;
+
+  @media screen and (max-width: 767px) {
+    display: block;
+    margin: 0 auto;
+  }
 }
 
 #trade-options:focus {
