@@ -5,11 +5,26 @@ $(document).ready(function () {
     responsive: {
       details: false,
     },
+    columnDefs: [
+      { className: "all", targets: [0, 1, 2] },
+    ],
     language: {
       zeroRecords: "Sorry, no jobs are currently posted for this trade"
     },
     order: [],
   });
+
+  table.on("draw", function () {
+    table.responsive.recalc();
+  });
+
+  function formatDate(value) {
+    return new Date(value).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
 
   // Swap Login button based on the signed in user
   function swapLoginButton(userType) {
@@ -31,24 +46,19 @@ $(document).ready(function () {
     const row = $(this);
 
     $("#modal-title").text(row.attr("data-title"));
+    $("#modal-company").text(row.attr("data-company"));
+    $("#modal-trade").text(row.attr("data-trade"));
+    $("#modal-location").text(row.attr("data-location"));
+    $("#modal-hours").text(row.attr("data-hours"));
+    $("#modal-internship").text(row.attr("data-internship"));
+    $("#modal-posted").text(formatDate(row.attr("data-posted")));
+    $("#modal-expires").text(formatDate(row.attr("data-expires")));
 
-    $("#modal-details").text(
-      row.attr("data-company") +
-        " | " +
-        row.attr("data-trade") +
-        " | " +
-        row.attr("data-location") +
-        " | Internship: " +
-        row.attr("data-internship") +
-        " | " +
-        row.attr("data-hours") +
-        " | Posted " +
-        row.attr("data-posted") +
-        " | Expires " +
-        row.attr("data-expires"),
+    $("#modal-description").text(
+      row.attr("data-description") || "No description provided.",
     );
 
-    const url = row.attr("data-url");
+    const url = row.attr("data-url") || "";
     if (url.startsWith("http://") || url.startsWith("https://")) {
       $("#modal-apply").attr("href", url).show();
     } else {
@@ -66,20 +76,20 @@ $(document).ready(function () {
     $("#username").trigger("focus");
   });
 
-  $("#login-form").on("submit", function (event) {
+  $("#login-form").on("submit", async function (event) {
     event.preventDefault();
 
-    if ($("#username").val() === "admin" && $("#password").val() === "123") {
-      userType = "admin";
-      swapLoginButton(userType);
-      closeModal();
-    } else if (
-      $("#username").val() === "testUser" &&
-      $("#password").val() === "456"
-    ) {
-      userType = "basic";
-      swapLoginButton(userType);
-      closeModal();
+    const response = await fetch("/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: $("#username").val(),
+        password: $("#password").val(),
+      }),
+    });
+
+    if (response.ok) {
+      location.reload(); // page re-renders with the right buttons
     } else {
       $("#login-error").prop("hidden", false);
     }
