@@ -1,9 +1,12 @@
 let userType = null;
 
 $(document).ready(function () {
-  $("#jobs-table").DataTable({
+  const table = $("#jobs-table").DataTable({
     responsive: {
       details: false,
+    },
+    language: {
+      zeroRecords: "Sorry, no jobs are currently posted for this trade"
     },
     order: [],
   });
@@ -43,10 +46,6 @@ $(document).ready(function () {
         row.attr("data-posted") +
         " | Expires " +
         row.attr("data-expires"),
-    );
-
-    $("#modal-description").text(
-      row.attr("data-description") || "No description provided.",
     );
 
     const url = row.attr("data-url");
@@ -102,4 +101,10 @@ $(document).ready(function () {
       closeModal();
     }
   });
+
+    
+  document.querySelector("#trade-options").addEventListener("change", function () {
+    table.column(2).search(this.value === "all-trades" ? "" : this.value).draw();
+  })
 });
+

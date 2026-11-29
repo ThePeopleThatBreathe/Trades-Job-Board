@@ -54,7 +54,20 @@ nav {
 /* Jobs Table Styling */
 #main {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+}
+
+#trade-options {
+  padding: 5px;
+  outline: thin solid;
+  border: none;
+  border-radius: 5px;
+}
+
+#trade-options:focus {
+  outline: medium solid var(--gator-green);
 }
 
 .dt-container {

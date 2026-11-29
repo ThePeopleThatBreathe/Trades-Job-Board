@@ -29,6 +29,14 @@
     <% if (jobs.length === 0) { %>
     <p>No jobs are available right now.</p>
     <% } else { %>
+    <select name="trade-options" id="trade-options">
+      <option value="all-trades">All Trades</option>
+      <option value="automotive">Automotive</option>
+      <option value="manufacturing">Manufacturing</option>
+      <option value="carpentry">Carpentry</option>
+      <option value="Mechatronics">Mechatronics</option>
+      <option value="Welding">Welding</option>
+    </select>
     <table id="jobs-table">
       <thead>
         <tr>
@@ -42,7 +50,7 @@
           <th>Expires</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody> 
         <% jobs.forEach((job) => { %>
         <tr data-title="<%= job["job_title"] %>" data-company="<%= job["company_name"] %>" data-trade="<%= job["trade_area"] %>" data-location="<%= job["location"] %>" data-internship="<%= job["internship"] %>" data-hours="<%= job["working_hours"] %>" data-posted="<%= job["post_date"] %>" data-expires="<%= job["expiration_date"] %>" data-url="<%= job["application_url"] %>" data-description="<%= job["description"] %>">
           <td><%= job["job_title"] %></td>
@@ -91,7 +99,8 @@
     </div>
 
   </div>
-
+  <script>
+    document.querySelector()
+  </script>
 </body>
-
 </html>
