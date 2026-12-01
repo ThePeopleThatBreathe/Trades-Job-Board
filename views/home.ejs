@@ -21,9 +21,6 @@
   <a class="button" id="learn-more-button" href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank">Learn more about the trades at Green River</a>
 
   <main>
-    <% if (jobs.length === 0) { %>
-    <p>No jobs are available right now.</p>
-    <% } else { %>
     <table id="jobs-table">
       <thead>
         <tr>
@@ -52,9 +49,6 @@
         <% }) %>
       </tbody>
     </table>
-    <% } %>
-
-
 
     <div id="job-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
       <div class="modal-content">
