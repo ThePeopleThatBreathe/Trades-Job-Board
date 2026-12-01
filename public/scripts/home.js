@@ -8,6 +8,9 @@ $(document).ready(function () {
     columnDefs: [
       { className: "all", targets: [0, 1, 2] },
     ],
+    language: {
+      zeroRecords: "Sorry, no jobs are currently posted for this trade"
+    },
     order: [],
   });
 
@@ -21,6 +24,31 @@ $(document).ready(function () {
       day: "numeric",
       year: "numeric",
     });
+  }
+
+  function setUpTradeOptions() {
+    const tradeOptions = document.createElement("select");
+    tradeOptions.id = "trade-options"
+    tradeOptions.classList.add("dt-layout-cell")
+    tradeOptions.classList.add("dt-layout-start")
+    
+    const trades = [
+      {name: "All Trades", value: "all-trades"},
+      {name: "Automotive", value: "automotive"},
+      {name: "Manufacturing", value: "manufacturing"},
+      {name: "Carpentry", value: "carpentry"},
+      {name: "Mechatronics", value: "mechatronics"},
+      {name: "Welding", value: "welding"},
+    ];
+
+    for (const trade of trades) {
+      const option = document.createElement("option");
+      option.textContent = trade.name;
+      option.value = trade.value
+      tradeOptions.append(option);
+    }
+
+    document.querySelector(".dt-layout-row").insertBefore(tradeOptions, document.querySelector(".dt-layout-row").children[1]);
   }
 
   // Swap Login button based on the signed in user
@@ -108,4 +136,11 @@ $(document).ready(function () {
       closeModal();
     }
   });
+
+  setUpTradeOptions();
+
+  document.querySelector("#trade-options").addEventListener("change", function () {
+    table.column(2).search(this.value === "all-trades" ? "" : this.value).draw();
+  })
 });
+
