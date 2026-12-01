@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .querySelector("#trade-options")
     .addEventListener("change", function () {
       table
-        .column(2)
+        .column(3)
         .search(this.value === "all-trades" ? "" : this.value)
         .draw();
     });
