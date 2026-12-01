@@ -45,7 +45,7 @@
           <th>Expires</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody> 
         <% jobs.forEach((job) => { %>
         <tr data-title="<%= job["job_title"] %>" data-company="<%= job["company_name"] %>" data-trade="<%= job["trade_area"] %>" data-location="<%= job["location"] %>" data-internship="<%= job["internship"] ? "Yes" : "No" %>" data-hours="<%= job["working_hours"] %>" data-posted="<%= job["post_date"] %>" data-expires="<%= job["expiration_date"] %>" data-url="<%= job["application_url"] %>" data-description="<%= job["description"] %>">
           <td><%= job["job_title"] %></td>
@@ -122,5 +122,4 @@
   <% } %>
 
 </body>
-
 </html>
