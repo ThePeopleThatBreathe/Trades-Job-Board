@@ -1,15 +1,13 @@
 let userType = null;
 
-$(document).ready(function () {
-  const table = $("#jobs-table").DataTable({
+document.addEventListener("DOMContentLoaded", function () {
+  const table = new DataTable("#jobs-table", {
     responsive: {
       details: false,
     },
-    columnDefs: [
-      { className: "all", targets: [0, 1, 2] },
-    ],
+    columnDefs: [{ className: "all", targets: [0, 1, -1] }],
     language: {
-      zeroRecords: "Sorry, no jobs are currently posted for this trade"
+      zeroRecords: "Sorry, no jobs are currently posted for this trade",
     },
     order: [],
   });
@@ -28,110 +26,117 @@ $(document).ready(function () {
 
   function setUpTradeOptions() {
     const tradeOptions = document.createElement("select");
-    tradeOptions.id = "trade-options"
-    tradeOptions.classList.add("dt-layout-cell")
-    tradeOptions.classList.add("dt-layout-start")
-    
+    tradeOptions.id = "trade-options";
+    tradeOptions.classList.add("dt-layout-cell", "dt-layout-start");
+
     const trades = [
-      {name: "All Trades", value: "all-trades"},
-      {name: "Automotive", value: "automotive"},
-      {name: "Manufacturing", value: "manufacturing"},
-      {name: "Carpentry", value: "carpentry"},
-      {name: "Mechatronics", value: "mechatronics"},
-      {name: "Welding", value: "welding"},
+      { name: "All Trades", value: "all-trades" },
+      { name: "Automotive", value: "automotive" },
+      { name: "Manufacturing", value: "manufacturing" },
+      { name: "Carpentry", value: "carpentry" },
+      { name: "Mechatronics", value: "mechatronics" },
+      { name: "Welding", value: "welding" },
     ];
 
     for (const trade of trades) {
       const option = document.createElement("option");
       option.textContent = trade.name;
-      option.value = trade.value
+      option.value = trade.value;
       tradeOptions.append(option);
     }
 
-    document.querySelector(".dt-layout-row").insertBefore(tradeOptions, document.querySelector(".dt-layout-row").children[1]);
-  }
-
-  // Swap Login button based on the signed in user
-  function swapLoginButton(userType) {
-    $("#login-btn").prop("hidden", true);
-    if (userType === "admin") {
-      $("#add-job-link").prop("hidden", false);
-    } else if (userType === "basic") {
-      $("#saved-jobs-link").prop("hidden", false);
-    }
+    const layoutRow = document.querySelector(".dt-layout-row");
+    layoutRow.insertBefore(tradeOptions, layoutRow.children[1]);
   }
 
   // Closes whichever modal is open
   function closeModal() {
-    $(".modal").prop("hidden", true);
+    document.querySelectorAll(".modal").forEach((modal) => {
+      modal.hidden = true;
+    });
   }
 
-  // Job modal
-  $("#jobs-table tbody").on("click", "tr", function () {
-    const row = $(this);
+  // Job modal (event delegation on the table body)
+  const tbody = document.querySelector("#jobs-table tbody");
+  tbody.addEventListener("click", function (event) {
+    const row = event.target.closest("tr");
+    if (!row || !tbody.contains(row)) return;
 
-    $("#modal-title").text(row.attr("data-title"));
-    $("#modal-company").text(row.attr("data-company"));
-    $("#modal-trade").text(row.attr("data-trade"));
-    $("#modal-location").text(row.attr("data-location"));
-    $("#modal-hours").text(row.attr("data-hours"));
-    $("#modal-internship").text(row.attr("data-internship"));
-    $("#modal-posted").text(formatDate(row.attr("data-posted")));
-    $("#modal-expires").text(formatDate(row.attr("data-expires")));
+    const data = row.dataset;
 
-    $("#modal-description").text(
-      row.attr("data-description") || "No description provided.",
+    document.querySelector("#modal-title").textContent = data.title;
+    document.querySelector("#modal-company").textContent = data.company;
+    document.querySelector("#modal-trade").textContent = data.trade;
+    document.querySelector("#modal-location").textContent = data.location;
+    document.querySelector("#modal-hours").textContent = data.hours;
+    document.querySelector("#modal-internship").textContent = data.internship;
+    document.querySelector("#modal-posted").textContent = formatDate(
+      data.posted,
+    );
+    document.querySelector("#modal-expires").textContent = formatDate(
+      data.expires,
     );
 
-    const url = row.attr("data-url") || "";
+    document.querySelector("#modal-description").textContent =
+      data.description || "No description provided.";
+
+    const applyLink = document.querySelector("#modal-apply");
+    const url = data.url || "";
     if (url.startsWith("http://") || url.startsWith("https://")) {
-      $("#modal-apply").attr("href", url).show();
+      applyLink.href = url;
+      applyLink.hidden = false;
     } else {
-      $("#modal-apply").hide();
+      applyLink.hidden = true;
     }
 
-    $("#job-modal").prop("hidden", false);
+    document.querySelector("#job-modal").hidden = false;
   });
 
   // Login modal
-  $("#login-btn").on("click", function () {
-    $("#login-form")[0].reset();
-    $("#login-error").prop("hidden", true);
-    $("#login-modal").prop("hidden", false);
-    $("#username").trigger("focus");
+  document.querySelector("#login-btn").addEventListener("click", function () {
+    document.querySelector("#login-form").reset();
+    document.querySelector("#login-error").hidden = true;
+    document.querySelector("#login-modal").hidden = false;
+    document.querySelector("#username").focus();
   });
 
-  $("#login-form").on("submit", async function (event) {
-    event.preventDefault();
+  document
+    .querySelector("#login-form")
+    .addEventListener("submit", async function (event) {
+      event.preventDefault();
 
-    const response = await fetch("/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username: $("#username").val(),
-        password: $("#password").val(),
-      }),
+      const response = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.querySelector("#username").value,
+          password: document.querySelector("#password").value,
+        }),
+      });
+
+      if (response.ok) {
+        location.reload(); // page re-renders with the right buttons
+      } else {
+        document.querySelector("#login-error").hidden = false;
+      }
     });
 
-    if (response.ok) {
-      location.reload(); // page re-renders with the right buttons
-    } else {
-      $("#login-error").prop("hidden", false);
-    }
-  });
-
   // Close buttons
-  $("#modal-close, #login-close").on("click", closeModal);
+  document
+    .querySelectorAll("#modal-close, #login-close")
+    .forEach((btn) => btn.addEventListener("click", closeModal));
 
   // Click on the dark background (but not inside the white box)
-  $(".modal").on("click", function (event) {
-    if (event.target === this) {
-      closeModal();
-    }
+  document.querySelectorAll(".modal").forEach((modal) => {
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
   });
 
   // Escape key
-  $(document).on("keydown", function (event) {
+  document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       closeModal();
     }
@@ -139,8 +144,12 @@ $(document).ready(function () {
 
   setUpTradeOptions();
 
-  document.querySelector("#trade-options").addEventListener("change", function () {
-    table.column(2).search(this.value === "all-trades" ? "" : this.value).draw();
-  })
+  document
+    .querySelector("#trade-options")
+    .addEventListener("change", function () {
+      table
+        .column(2)
+        .search(this.value === "all-trades" ? "" : this.value)
+        .draw();
+    });
 });
-

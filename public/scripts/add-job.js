@@ -9,7 +9,6 @@ document.getElementById("form").onsubmit = () => {
   const tradeArea = document.querySelector("#trade-area");
   const location = document.querySelector("#location");
   const workingHours = document.getElementsByName("working-hours");
-  const postedDate = document.querySelector("#post-date");
   const expirDate = document.querySelector("#expiration-date");
   const applicationUrl = document.querySelector("#application-url");
 
@@ -40,12 +39,6 @@ document.getElementById("form").onsubmit = () => {
   // If location is empty
   if (location.value.trim() === "") {
     document.querySelector("#err-location").style.display = "block";
-    isFormValid = false;
-  }
-
-  // If posted date is empty
-  if (postedDate.value.trim() === "") {
-    document.querySelector("#err-post-date").style.display = "block";
     isFormValid = false;
   }
 

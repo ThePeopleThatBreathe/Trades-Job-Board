@@ -18,17 +18,9 @@
     </div>
   </header>
 
-  <nav id="main-nav">
-    <a class="button" href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank">Learn more about the trades at Green River</a>
-    <% if (!userType) { %>
-    <button class="button" id="login-btn" type="button">Login</button>
-    <% } %>
-    <% if (userType === "admin") { %>
-    <a class="button" href="/add-job">Add Jobs</a>
-    <% } %>
-  </nav>
+  <a class="button" id="learn-more-button" href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank">Learn more about the trades at Green River</a>
 
-  <div id="main">
+  <main>
     <% if (jobs.length === 0) { %>
     <p>No jobs are available right now.</p>
     <% } else { %>
@@ -37,25 +29,25 @@
         <tr>
           <th>Job Title</th>
           <th>Company</th>
-          <th>Trade Area</th>
           <th>Location</th>
-          <th>Internship</th>
-          <th>Hours</th>
-          <th>Date Posted</th>
+          <th>Trade Area</th>
+          <th>Job/Internship</th>
+          <th>Full/Part-Time</th>
           <th>Expires</th>
+          <th>Application URL</th>
         </tr>
       </thead>
-      <tbody> 
+      <tbody>
         <% jobs.forEach((job) => { %>
         <tr data-title="<%= job["job_title"] %>" data-company="<%= job["company_name"] %>" data-trade="<%= job["trade_area"] %>" data-location="<%= job["location"] %>" data-internship="<%= job["internship"] ? "Yes" : "No" %>" data-hours="<%= job["working_hours"] %>" data-posted="<%= job["post_date"] %>" data-expires="<%= job["expiration_date"] %>" data-url="<%= job["application_url"] %>" data-description="<%= job["description"] %>">
           <td><%= job["job_title"] %></td>
           <td><%= job["company_name"] %></td>
-          <td><%= job["trade_area"] %></td>
           <td><%= job["location"] %></td>
-          <td><%= job["internship"] ? "Yes" : "No" %></td>
-          <td><%= job["working_hours"].toLocaleString() %></td>
-          <td><%= job["post_date"].toLocaleDateString() %></td>
+          <td><%= job["trade_area"] %></td>
+          <td><%= job["internship"] ? "Internship" : "Job" %></td>
+          <td><%= job["working_hours"] %></td>
           <td><%= job["expiration_date"].toLocaleDateString() %></td>
+          <td><a class="button" href="<%= job["application_url"] %>" target="_blank">Apply Now</a></td>
         </tr>
         <% }) %>
       </tbody>
@@ -114,12 +106,21 @@
         </form>
       </div>
     </div>
-  </div>
-  <% if (userType) { %>
-  <form id="logout" action="/logout" method="POST">
-    <button class="button" type="submit">Log out</button>
-  </form>
-  <% } %>
+  </main>
+  <nav id="main-nav">
+    <% if (userType === "admin") { %>
+    <a class="button" href="/add-job">Add Jobs</a>
+    <% } %>
+    <% if (!userType) { %>
+    <button class="button" id="login-btn" type="button">Admin Login</button>
+    <% } %>
+    <% if (userType) { %>
+    <form id="logout" action="/logout" method="POST">
+      <button class="button" type="submit">Log out</button>
+    </form>
+    <% } %>
+  </nav>
 
 </body>
+
 </html>

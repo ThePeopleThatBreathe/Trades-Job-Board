@@ -43,8 +43,15 @@ header img {
   margin: 0;
 }
 
+/* Learn More Button */
+#learn-more-button {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem auto;
+}
+
 /* Jobs Table Styling */
-#main {
+main {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -53,7 +60,7 @@ header img {
 
 .dt-layout-start:first-child {
   margin-right: 1rem !important;
-} 
+}
 
 #trade-options {
   padding: 5px;
@@ -117,8 +124,15 @@ header img {
   box-shadow: none;
 }
 
-#jobs-table tbody td:nth-child(6) {
+#jobs-table tbody td:last-child a.button {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 8px 12px;
+  line-height: 1.2;
   white-space: nowrap;
+  box-sizing: border-box;
 }
 
 #jobs-table tbody tr {
@@ -174,10 +188,9 @@ header img {
   justify-content: center;
 }
 
-
 .modal-content h2 {
-  margin: 0;
-  padding-right: 30px; /* keeps long titles clear of the × button */
+  margin: 0 auto;
+  padding-right: 30px;
 }
 
 #modal-close,
@@ -228,4 +241,13 @@ header img {
 
 #modal-apply:hover {
   filter: brightness(0.9);
+}
+
+/* Media Query */
+@media (max-width: 600px) {
+  /* Header Styling */
+  header {
+    align-items: center;
+    padding-left: 0;
+  }
 }

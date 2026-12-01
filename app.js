@@ -20,9 +20,6 @@ const app = express();
 // Define a port number for our server to listen on
 const PORT = 3004;
 
-// Temp saved jobs variable
-const savedJobs = [];
-
 // Session Middleware
 app.use(
   session({
@@ -95,11 +92,6 @@ app.get("/add-job", requireRole("admin"), (req, res) => {
   res.render("add-job");
 });
 
-// Define a route to view saved jobs (basic users only)
-app.get("/saved-jobs", requireRole("basic"), (req, res) => {
-  res.render("saved-jobs", { savedJobs });
-});
-
 // Define a route to submit form data and show confirmation page (admins only)
 app.post("/submit-job", requireRole("admin"), async (req, res) => {
   const job = req.body;
@@ -125,7 +117,7 @@ app.post("/submit-job", requireRole("admin"), async (req, res) => {
       job["location"],
       job["internship"],
       job["working-hours"],
-      job["post-date"],
+      job["post-date"] || new Date(),
       job["expiration-date"],
       job["application-url"],
       job["description"],
