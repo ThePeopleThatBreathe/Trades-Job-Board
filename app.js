@@ -60,7 +60,6 @@ app.get("/", async (req, res) => {
     const [jobs] = await pool.query(
       "SELECT * FROM job_listings ORDER BY post_date DESC",
     );
-    req.session.userType = 'admin'; // Remove this after testing
     res.render("home", { jobs, userType: req.session.userType });
   } catch (err) {
     console.log("Database Error: " + err);
@@ -77,14 +76,6 @@ app.post("/login", (req, res) => {
     password === process.env.ADMIN_PASSWORD
   ) {
     req.session.userType = "admin";
-    return res.json({ success: true });
-  }
-
-  if (
-    username === process.env.BASIC_USER &&
-    password === process.env.BASIC_PASSWORD
-  ) {
-    req.session.userType = "basic";
     return res.json({ success: true });
   }
 
