@@ -93,12 +93,14 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Login modal
-  document.querySelector("#login-btn").addEventListener("click", function () {
-    document.querySelector("#login-form").reset();
-    document.querySelector("#login-error").hidden = true;
-    document.querySelector("#login-modal").hidden = false;
-    document.querySelector("#username").focus();
-  });
+  if (document.querySelector("#login-btn") != null) {
+    document.querySelector("#login-btn").addEventListener("click", function () {
+      document.querySelector("#login-form").reset();
+      document.querySelector("#login-error").hidden = true;
+      document.querySelector("#login-modal").hidden = false;
+      document.querySelector("#username").focus();
+    });
+  }
 
   document
     .querySelector("#login-form")
