@@ -70,9 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelector("#modal-location").textContent = data.location;
     document.querySelector("#modal-hours").textContent = data.hours;
     document.querySelector("#modal-internship").textContent = data.internship;
-    document.querySelector("#modal-posted").textContent = formatDate(
-      data.posted,
-    );
     document.querySelector("#modal-expires").textContent = formatDate(
       data.expires,
     );
@@ -82,12 +79,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const applyLink = document.querySelector("#modal-apply");
     const url = data.url || "";
-    if (url.startsWith("http://") || url.startsWith("https://")) {
-      applyLink.href = url;
-      applyLink.hidden = false;
-    } else {
-      applyLink.hidden = true;
-    }
+    applyLink.href = url;
+    
 
     document.querySelector("#job-modal").hidden = false;
   });
@@ -102,26 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  document
-    .querySelector("#login-form")
-    .addEventListener("submit", async function (event) {
-      event.preventDefault();
-
-      const response = await fetch("/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: document.querySelector("#username").value,
-          password: document.querySelector("#password").value,
-        }),
-      });
-
-      if (response.ok) {
-        location.reload(); // page re-renders with the right buttons
-      } else {
-        document.querySelector("#login-error").hidden = false;
-      }
-    });
+  
 
   // Close buttons
   document

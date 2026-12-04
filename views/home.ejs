@@ -36,14 +36,16 @@
       </thead>
       <tbody>
         <% jobs.forEach((job) => { %>
-        <tr data-title="<%= job["job_title"] %>" data-company="<%= job["company_name"] %>" data-trade="<%= job["trade_area"] %>" data-location="<%= job["location"] %>" data-internship="<%= job["internship"] ? "Yes" : "No" %>" data-hours="<%= job["working_hours"] %>" data-posted="<%= job["post_date"] %>" data-expires="<%= job["expiration_date"] %>" data-url="<%= job["application_url"] %>" data-description="<%= job["description"] %>">
+        <tr data-title="<%= job["job_title"] %>" data-company="<%= job["company_name"] %>" data-trade="<%= job["trade_area"] %>" data-location="<%= job["location"] %>" data-internship="<%= job["internship"] ? "Internship" : "Job" %>" data-hours="<%= job["working_hours"] %>" data-expires="<%= job["expiration_date"] %>" data-url="<%= job["application_url"] %>" data-description="<%= job["description"] %>">
           <td><%= job["job_title"] %></td>
           <td><%= job["company_name"] %></td>
           <td><%= job["location"] %></td>
           <td><%= job["trade_area"] %></td>
           <td><%= job["internship"] ? "Internship" : "Job" %></td>
           <td><%= job["working_hours"] %></td>
-          <td><%= job["expiration_date"].toLocaleDateString() %></td>
+          <td data-order="<%= job["expiration_date"].getTime() %>">
+            <%= job["expiration_date"].toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %>
+          </td>
           <td><a class="button" href="<%= job["application_url"] %>" target="_blank">Apply Now</a></td>
         </tr>
         <% }) %>
@@ -64,11 +66,9 @@
           <dd id="modal-location"></dd>
           <dt>Hours</dt>
           <dd id="modal-hours"></dd>
-          <dt>Internship</dt>
+          <dt>Job/Internship</dt>
           <dd id="modal-internship"></dd>
-          <dt>Posted</dt>
-          <dd id="modal-posted"></dd>
-          <dt>Expires</dt>
+          <dt>Apply By</dt>
           <dd id="modal-expires"></dd>
         </dl>
 
@@ -80,19 +80,19 @@
       </div>
     </div>
 
-    <div id="login-modal" class="modal" hidden>
+    <div id="login-modal" class="modal" <%= showLogin ? "" : "hidden" %>>
       <div class="modal-content">
         <button id="login-close" type="button" aria-label="Close">&times;</button>
         <h2>Login</h2>
-        <form id="login-form">
+        <form id="login-form" action="/login" method="POST" novalidate>
           <div id="login-error-div">
-            <p id="login-error" hidden>Check username or password.</p>
+            <p id="login-error" role="alert" <%= loginError ? "" : "hidden" %>><%= loginError %></p>
           </div>
           <label for="username">Username</label>
-          <input id="username" type="text">
+          <input id="username" name="username" type="text" value="<%= loginUsername %>">
 
           <label for="password">Password</label>
-          <input id="password" type="password">
+          <input id="password" name="password" type="password">
 
           <div id="login-submit">
             <button class="button" type="submit">Log in</button>
@@ -100,7 +100,9 @@
         </form>
       </div>
     </div>
+
   </main>
+
   <nav id="main-nav">
     <% if (userType === "admin") { %>
     <a class="button" href="/add-job">Add Jobs</a>
