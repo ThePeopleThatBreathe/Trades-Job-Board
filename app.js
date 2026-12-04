@@ -51,13 +51,25 @@ function requireRole(role) {
   };
 }
 
+// Function to render the homepage for the login function
+async function renderHome(req, res, extra = {}) {
+  const [jobs] = await pool.query(
+    "SELECT * FROM job_listings ORDER BY `timestamp` DESC, id DESC",
+  );
+  res.render("home", {
+    jobs,
+    userType: req.session.userType,
+    showLogin: false,
+    loginError: null,
+    loginUsername: "",
+    ...extra,
+  });
+}
+
 // Define a default route ("/")
 app.get("/", async (req, res) => {
   try {
-    const [jobs] = await pool.query(
-      "SELECT * FROM job_listings ORDER BY post_date DESC",
-    );
-    res.render("home", { jobs, userType: req.session.userType });
+    await renderHome(req, res);
   } catch (err) {
     console.log("Database Error: " + err);
     res.status(500).send("Database Error occurred");
@@ -65,18 +77,36 @@ app.get("/", async (req, res) => {
 });
 
 // Login route (called by the login modal)
-app.post("/login", (req, res) => {
-  const { username, password } = req.body;
+app.post("/login", async (req, res) => {
+  const username = (req.body.username || "").trim();
+  const password = req.body.password || "";
+
+  const fail = async (status, message) => {
+    try {
+      res.status(status);
+      await renderHome(req, res, {
+        showLogin: true,
+        loginError: message,
+        loginUsername: username,
+      });
+    } catch (err) {
+      res.status(500).send("Database Error occurred");
+    }
+  };
+
+  if (!username || !password) {
+    return fail(400, "Please enter a username and password.");
+  }
 
   if (
-    username === process.env.ADMIN_USER &&
+    username.toLocaleLowerCase() === process.env.ADMIN_USER.toLocaleLowerCase() &&
     password === process.env.ADMIN_PASSWORD
   ) {
     req.session.userType = "admin";
-    return res.json({ success: true });
+    return res.redirect("/");
   }
 
-  res.status(401).json({ success: false });
+  fail(401, "Check username or password.");
 });
 
 // Define a route to logout`
