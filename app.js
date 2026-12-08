@@ -107,10 +107,10 @@ app.post("/submit-job", requireRole("admin"), async (req, res) => {
     const sql = `
     INSERT INTO job_listings (
       job_title, company_name, trade_area, location, internship, working_hours, 
-      post_date, expiration_date, application_url, description
+      expiration_date, application_url, description
     ) 
     VALUES(
-      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+      ?, ?, ?, ?, ?, ?, ?, ?, ?
     )`;
 
     // Create an array of parameters from job data
@@ -120,8 +120,7 @@ app.post("/submit-job", requireRole("admin"), async (req, res) => {
       job["trade-area"],
       job["location"],
       job["internship"],
-      job["working-hours"],
-      job["post-date"] || new Date(),
+      job["working-hours"] || null,
       job["expiration-date"],
       job["application-url"],
       job["description"],
