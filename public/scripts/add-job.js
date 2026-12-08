@@ -8,12 +8,11 @@ document.getElementById("form").onsubmit = () => {
   const companyName = document.querySelector("#company-name");
   const tradeArea = document.querySelector("#trade-area");
   const location = document.querySelector("#location");
-  const workingHours = document.getElementsByName("working-hours");
   const expirDate = document.querySelector("#expiration-date");
   const applicationUrl = document.querySelector("#application-url");
 
   const errApplicationUrl = document.querySelector("#err-application-url");
-  const errPostedDate = document.querySelector("#err-expiration-date");
+  const errExpirationDate = document.querySelector("#err-expiration-date");
 
   // An url must start with one of these
   const validUrlProtocol = ["https://", "http://"];
@@ -42,20 +41,10 @@ document.getElementById("form").onsubmit = () => {
     isFormValid = false;
   }
 
-  // If the expire date is not empty
-  if (expirDate.value.trim() !== "") {
-    // If the posted date is not empty and its higher that the expried date
-    if (postedDate.value !== "" && expirDate.value < postedDate.value) {
-      errPostedDate.textContent =
-        "The expired date cannot be less than the posted date";
-      errPostedDate.style.display = "block";
-      isFormValid = false;
-    }
-  }
-  // If empty
-  else {
-    errPostedDate.textContent = "Enter in the expiration date";
-    errPostedDate.style.display = "block";
+  // If the expiration date is empty
+  if (expirDate.value.trim() === "") {
+    errExpirationDate.textContent = "Enter in the expiration date";
+    errExpirationDate.style.display = "block";
     isFormValid = false;
   }
 
@@ -78,21 +67,6 @@ document.getElementById("form").onsubmit = () => {
   else {
     errApplicationUrl.textContent = "Enter the url for this job application";
     errApplicationUrl.style.display = "block";
-    isFormValid = false;
-  }
-
-  // Used to check if a radio button is selected
-  let workingHourButtonsCount = workingHours.length;
-  workingHours.forEach((option) => {
-    // If a button is selected, decrement the count by one
-    if (option.checked) {
-      workingHourButtonsCount -= 1;
-    }
-  });
-
-  // If no buttons are selected, display error
-  if (workingHourButtonsCount === workingHours.length) {
-    document.querySelector("#err-working-hours").style.display = "block";
     isFormValid = false;
   }
 
