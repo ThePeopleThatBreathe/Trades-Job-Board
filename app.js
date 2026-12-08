@@ -45,6 +45,7 @@ app.use(express.json());
 function requireRole(role) {
   return (req, res, next) => {
     if (req.session.userType === role) {
+      res.set("Cache-Control", 'no-store');
       return next();
     }
     res.redirect("/");
@@ -55,12 +56,15 @@ function requireRole(role) {
 app.get("/", async (req, res) => {
   try {
     const [jobs] = await pool.query(
-      "SELECT * FROM job_listings ORDER BY post_date DESC",
+      "SELECT * FROM job_listings ORDER BY expiration_date ASC",
     );
     res.render("home", { jobs, userType: req.session.userType });
   } catch (err) {
     console.log("Database Error: " + err);
-    res.status(500).send("Database Error occurred");
+    res.status(500).render("error", {
+      userType: req.session.userType, 
+      error: "We couldn't load the job listings. Please try again"
+    })
   }
 });
 
@@ -136,7 +140,10 @@ app.post("/submit-job", requireRole("admin"), async (req, res) => {
     console.log("Inserting into db has caused an error: ", err);
     res
       .status(500)
-      .send("Sorry. An error has occured. Please try again or try later");
+      .render("error", {
+        userType: req.session.userType, 
+        error: "Sorry. An error has occurred. Please try again or try later"
+      });
   }
 });
 
