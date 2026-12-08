@@ -55,7 +55,7 @@ function requireRole(role) {
 app.get("/", async (req, res) => {
   try {
     const [jobs] = await pool.query(
-      "SELECT * FROM job_listings ORDER BY expiration_date DESC",
+      "SELECT * FROM job_listings ORDER BY timestamp DESC",
     );
     res.render("home", { jobs, userType: req.session.userType });
   } catch (err) {
