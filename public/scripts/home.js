@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     language: {
       zeroRecords: "Sorry, no jobs are currently posted for this trade",
     },
-    order: [],
+    order: [[6, "asc"]],
   });
 
   table.on("draw", function () {
@@ -93,14 +93,12 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Login modal
-  if (document.querySelector("#login-btn") != null) {
-    document.querySelector("#login-btn").addEventListener("click", function () {
-      document.querySelector("#login-form").reset();
-      document.querySelector("#login-error").hidden = true;
-      document.querySelector("#login-modal").hidden = false;
-      document.querySelector("#username").focus();
-    });
-  }
+  document.querySelector("#login-btn")?.addEventListener("click", function () {
+    document.querySelector("#login-form").reset();
+    document.querySelector("#login-error").hidden = true;
+    document.querySelector("#login-modal").hidden = false;
+    document.querySelector("#username").focus();
+  });
 
   document
     .querySelector("#login-form")

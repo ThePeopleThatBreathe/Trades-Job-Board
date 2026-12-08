@@ -6,7 +6,7 @@ body {
   background-color: lightgray;
 }
 
-form {
+#form {
   flex: 0 1 500px;
   background-color: white;
   display: grid;

@@ -8,6 +8,8 @@ document.getElementById("form").onsubmit = () => {
   const companyName = document.querySelector("#company-name");
   const tradeArea = document.querySelector("#trade-area");
   const location = document.querySelector("#location");
+  const workingHours = document.getElementsByName("working-hours");
+  const postedDate = document.querySelector("#post-date");
   const expirDate = document.querySelector("#expiration-date");
   const applicationUrl = document.querySelector("#application-url");
 
